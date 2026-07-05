@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Distributed Job Scheduler</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand">
+      <span class="mark">JS</span>
+      <div>
+        <strong>Job Scheduler</strong>
+        <small>Operations Dashboard</small>
+      </div>
+    </div>
+    <nav>
+      <button data-view="overview" class="active">Overview</button>
+      <button data-view="queues">Queues</button>
+      <button data-view="jobs">Jobs</button>
+      <button data-view="workers">Workers</button>
+      <button data-view="dlq">DLQ</button>
+      <button data-view="logs">Logs</button>
+    </nav>
+  </aside>
+
+  <main>
+    <section id="auth" class="auth-panel">
+      <h1>Sign in</h1>
+      <label>Email <input id="email" value="admin@example.com"></label>
+      <label>Password <input id="password" type="password" value="admin123"></label>
+      <div class="actions">
+        <button id="login">Sign in</button>
+        <button id="register" class="secondary">Create demo account</button>
+      </div>
+      <p id="authMessage"></p>
+    </section>
+
+    <section id="app" hidden>
+      <header class="topbar">
+        <div>
+          <h1 id="viewTitle">Overview</h1>
+          <p id="subtitle">Queue health, workers, executions, and throughput.</p>
+        </div>
+        <div class="actions">
+          <button id="refresh">Refresh</button>
+          <button id="logout" class="secondary">Logout</button>
+        </div>
+      </header>
+
+      <section id="overview" class="view">
+        <div class="metric-grid">
+          <article><span>Queued</span><strong id="mQueued">0</strong></article>
+          <article><span>Running</span><strong id="mRunning">0</strong></article>
+          <article><span>Completed</span><strong id="mCompleted">0</strong></article>
+          <article><span>Dead Letter</span><strong id="mDead">0</strong></article>
+        </div>
+        <div class="split">
+          <section>
+            <h2>Recent Jobs</h2>
+            <div id="recentJobs" class="table"></div>
+          </section>
+          <section>
+            <h2>Workers</h2>
+            <div id="workerSummary" class="table"></div>
+          </section>
+        </div>
+      </section>
+
+      <section id="queues" class="view" hidden>
+        <div class="toolbar">
+          <select id="projectSelect"></select>
+          <input id="queueName" placeholder="queue name">
+          <input id="queueConcurrency" type="number" min="1" value="2">
+          <select id="retryStrategy">
+            <option value="exponential">exponential</option>
+            <option value="fixed">fixed</option>
+            <option value="linear">linear</option>
+          </select>
+          <button id="createQueue">Create Queue</button>
+        </div>
+        <div id="queueList" class="cards"></div>
+      </section>
+
+      <section id="jobs" class="view" hidden>
+        <div class="toolbar">
+          <select id="queueSelect"></select>
+          <input id="jobName" placeholder="job name" value="Echo job">
+          <select id="jobType">
+            <option value="echo">echo</option>
+            <option value="sleep">sleep</option>
+            <option value="sum">sum</option>
+            <option value="fail">fail</option>
+          </select>
+          <select id="jobMode">
+            <option value="immediate">immediate</option>
+            <option value="delayed">delayed</option>
+            <option value="recurring">recurring</option>
+          </select>
+          <input id="idempotencyKey" placeholder="idempotency key">
+          <button id="createJob">Create Job</button>
+        </div>
+        <textarea id="payload">{"message":"hello from dashboard","numbers":[1,2,3],"seconds":2}</textarea>
+        <div id="jobList" class="table"></div>
+      </section>
+
+      <section id="workers" class="view" hidden>
+        <div id="workerList" class="table"></div>
+      </section>
+
+      <section id="dlq" class="view" hidden>
+        <div class="toolbar">
+          <button id="refreshDlq">Refresh DLQ</button>
+        </div>
+        <div id="dlqList" class="table"></div>
+      </section>
+
+      <section id="logs" class="view" hidden>
+        <div class="toolbar">
+          <input id="jobLookup" placeholder="job id">
+          <button id="loadJob">Load Job</button>
+        </div>
+        <pre id="jobDetail"></pre>
+      </section>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

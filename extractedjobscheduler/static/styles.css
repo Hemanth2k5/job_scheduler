@@ -1,0 +1,260 @@
+:root {
+  --bg: #f7f8fb;
+  --panel: #ffffff;
+  --ink: #17202a;
+  --muted: #677489;
+  --line: #dce2ea;
+  --brand: #176b87;
+  --brand-2: #0f4c5c;
+  --ok: #1f8a5b;
+  --warn: #ad6a00;
+  --bad: #b42318;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: Inter, Segoe UI, Arial, sans-serif;
+  display: grid;
+  grid-template-columns: 248px 1fr;
+}
+
+.sidebar {
+  background: #101820;
+  color: #f9fbfd;
+  padding: 20px;
+  min-height: 100vh;
+}
+
+.brand {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 28px;
+}
+
+.mark {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
+  background: #f2aa4c;
+  color: #101820;
+  font-weight: 800;
+}
+
+.brand small {
+  display: block;
+  color: #aab6c2;
+  margin-top: 2px;
+}
+
+nav {
+  display: grid;
+  gap: 8px;
+}
+
+nav button {
+  text-align: left;
+  background: transparent;
+  color: #d8e0e8;
+  border: 1px solid transparent;
+}
+
+nav button.active,
+nav button:hover {
+  background: #1f2b36;
+  border-color: #344556;
+}
+
+main {
+  min-width: 0;
+  padding: 24px;
+}
+
+.auth-panel {
+  max-width: 440px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 24px;
+}
+
+.topbar,
+.toolbar,
+.actions,
+.split {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.topbar {
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+h1, h2, p { margin-top: 0; }
+h1 { font-size: 28px; margin-bottom: 4px; }
+h2 { font-size: 18px; }
+p, small, span { color: var(--muted); }
+
+button,
+input,
+select,
+textarea {
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 10px 12px;
+  font: inherit;
+  background: #fff;
+}
+
+button {
+  background: var(--brand);
+  color: white;
+  border-color: var(--brand);
+  cursor: pointer;
+  font-weight: 700;
+}
+
+button.secondary {
+  background: #fff;
+  color: var(--brand-2);
+  border-color: var(--line);
+}
+
+label {
+  display: grid;
+  gap: 6px;
+  margin-bottom: 12px;
+  color: var(--muted);
+}
+
+.metric-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(140px, 1fr));
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.metric-grid article,
+.cards article,
+.table,
+.split section {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+.metric-grid article {
+  padding: 18px;
+}
+
+.metric-grid strong {
+  display: block;
+  font-size: 34px;
+  margin-top: 8px;
+}
+
+.split {
+  align-items: stretch;
+}
+
+.split section {
+  flex: 1;
+  min-width: 0;
+  padding: 16px;
+}
+
+.toolbar {
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 12px;
+}
+
+.cards article {
+  padding: 16px;
+}
+
+.table {
+  overflow: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+th, td {
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+  padding: 10px;
+  vertical-align: top;
+}
+
+th {
+  color: var(--muted);
+  font-weight: 700;
+  background: #fbfcfe;
+}
+
+.status {
+  display: inline-block;
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: #eef3f6;
+  color: #385261;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.completed { background: #e8f6ef; color: var(--ok); }
+.running, .claimed { background: #e9f2fb; color: #185b9d; }
+.scheduled, .queued { background: #fff5df; color: var(--warn); }
+.dead_letter, .failed { background: #fdeceb; color: var(--bad); }
+
+textarea {
+  width: 100%;
+  min-height: 84px;
+  margin-bottom: 12px;
+  font-family: Consolas, monospace;
+}
+
+pre {
+  background: #101820;
+  color: #e8f1f8;
+  border-radius: 8px;
+  padding: 16px;
+  overflow: auto;
+  min-height: 300px;
+}
+
+@media (max-width: 850px) {
+  body {
+    grid-template-columns: 1fr;
+  }
+  .sidebar {
+    min-height: auto;
+  }
+  nav,
+  .metric-grid,
+  .split {
+    grid-template-columns: 1fr;
+    display: grid;
+  }
+  .topbar {
+    display: grid;
+  }
+}
